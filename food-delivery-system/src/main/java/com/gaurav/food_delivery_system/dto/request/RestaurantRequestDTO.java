@@ -1,6 +1,8 @@
 package com.gaurav.food_delivery_system.dto.request;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+
 import lombok.*;
 
 @Getter
@@ -8,15 +10,16 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RestuarantRequestDto {
+public class RestaurantRequestDTO {
 
 
     private String name;
     private String description;
     private Long phone;
     private String email;
-    private LocalDateTime openingTime;
-    private LocalDateTime closingTime;
-    private String status;
-    private Integer rating;
+    private LocalTime openingTime;
+    private LocalTime closingTime;
+    private Long ownerId;
+
+
 }

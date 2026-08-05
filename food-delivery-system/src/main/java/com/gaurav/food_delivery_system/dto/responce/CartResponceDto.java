@@ -2,6 +2,8 @@ package com.gaurav.food_delivery_system.dto.responce;
 
 import lombok.*;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -11,5 +13,8 @@ import lombok.*;
 public class CartResponceDto {
 
     private Long id;
-    private Integer totalAmount;
+
+    private List<CartItemResponceDto> cartItems;
+    private Double totalAmount;
+
 }

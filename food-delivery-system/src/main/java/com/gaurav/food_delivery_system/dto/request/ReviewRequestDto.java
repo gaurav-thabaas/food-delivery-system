@@ -13,8 +13,8 @@ import lombok.*;
 public class ReviewRequestDto {
 
 
-    private Long id;
 
-    private Integer rating;
+
+    private Double rating;
     private String comment;
 }

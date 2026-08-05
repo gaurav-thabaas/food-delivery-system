@@ -1,6 +1,11 @@
 package com.gaurav.food_delivery_system.dto.request;
 
 
+import com.gaurav.food_delivery_system.enums.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 
 @Getter
@@ -11,9 +16,17 @@ import lombok.*;
 
 public class UserRequestDto {
 
+
+    @NotBlank
     private String name;
+    @Email
+    @NotBlank
     private String email;
+    @NotBlank
+    @Size(min=8,max=20)
     private String password;
+    @NotNull(message = "Phone number is required")
     private Long phoneNumber;
-    private String role;
+
+
 }

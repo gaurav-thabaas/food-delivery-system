@@ -3,6 +3,8 @@ package com.gaurav.food_delivery_system.dto.request;
 
 
 import java.time.LocalDateTime;
+
+import com.gaurav.food_delivery_system.enums.PaymentMethod;
 import lombok.*;
 
 @Getter
@@ -12,9 +14,6 @@ import lombok.*;
 @Builder
 public class OrderRequestDto {
 
-    private Long id;
-    private String status;
-    private Integer totalAmount;
-    private LocalDateTime orderTime;
-    private LocalDateTime deliveryTime;
+    private Long addressId;
+    private PaymentMethod paymentMethod;
 }

@@ -1,5 +1,7 @@
 package com.gaurav.food_delivery_system.dto.request;
 
+import com.gaurav.food_delivery_system.enums.PaymentMethod;
+import com.gaurav.food_delivery_system.enums.PaymentStatus;
 import lombok.*;
 
 @Getter
@@ -11,8 +13,8 @@ import lombok.*;
 public class PaymentRequestDto {
 
     private Long id;
-    private Integer amount;
-    private String paymentMethod;
-    private String status;
+    private Double amount;
+    private PaymentMethod paymentMethod;
+    private PaymentStatus status;
     private String transactionId;
 }

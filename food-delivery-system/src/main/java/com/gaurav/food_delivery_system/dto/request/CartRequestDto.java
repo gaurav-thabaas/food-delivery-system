@@ -11,6 +11,6 @@ import lombok.*;
 public class CartRequestDto {
 
 
-    private Long id;
-    private Integer totalAmount;
+    private Long menuItemId;
+    private Integer quantity;
 }

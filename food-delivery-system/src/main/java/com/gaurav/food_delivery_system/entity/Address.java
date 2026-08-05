@@ -1,11 +1,12 @@
 package com.gaurav.food_delivery_system.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @NoArgsConstructor
 @Getter
@@ -13,13 +14,30 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 @Entity
+@Table(name = "addresses")
 public class Address extends BaseEntity{
 
 
+    @NotBlank
     private String houseNumber;
+    @NotBlank
     private String streetName;
+
+    @NotBlank
     private String city;
+    @NotBlank
     private String state;
+    @NotBlank
     private String country;
+    @NotBlank
     private Long pincode;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @OneToMany(mappedBy = "address",
+            fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Order> orders = new ArrayList<>();
 }

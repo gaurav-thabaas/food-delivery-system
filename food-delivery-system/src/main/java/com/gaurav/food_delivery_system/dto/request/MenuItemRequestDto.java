@@ -10,8 +10,10 @@ import lombok.*;
 
 public class MenuItemRequestDto {
 
-    private Long id;
-
-    private Integer quantity;
-    private Integer price;
+    private String name;
+    private String description;
+    private Double price;
+    private Boolean available;
+    private  String imageUrl;
+    private Integer Category;
 }

@@ -6,9 +6,10 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RestuarantAddressResponceDto {
+public class RestaurantAddressResponseDTO {
 
 
+    private Long id;
     private String buildingName;
 
     private String street;

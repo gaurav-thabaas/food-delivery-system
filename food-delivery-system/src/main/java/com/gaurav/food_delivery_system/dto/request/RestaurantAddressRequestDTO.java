@@ -7,7 +7,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class RestuarantAddressRequestDto {
+public class RestaurantAddressRequestDTO {
 
     private String buildingName;
 
