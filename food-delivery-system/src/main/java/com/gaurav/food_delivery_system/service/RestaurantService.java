@@ -12,6 +12,9 @@ import com.gaurav.food_delivery_system.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class RestaurantService {
 
@@ -50,6 +53,59 @@ public class RestaurantService {
                         new ResourceNotFoundException("Restaurant not found with id : " + id));
 
         return mapToResponse(restaurant);
+    }
+    public RestaurantResponseDTO updateRestaurant(Long id, RestaurantRequestDTO requestDTO)
+    {
+        Restaurant restaurant = restaurantRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Restaurant not found with id : " + id));
+
+        // Email duplicate check
+        if (!restaurant.getEmail().equals(requestDTO.getEmail())
+                && restaurantRepository.existsByEmail(requestDTO.getEmail()))
+        {
+            throw new ResourceAlreadyExistsException("Restaurant email already exists");
+        }
+
+        // Phone duplicate check
+        if (!restaurant.getPhone().equals(requestDTO.getPhone())
+                && restaurantRepository.existsByPhone(requestDTO.getPhone()))
+        {
+            throw new ResourceAlreadyExistsException("Restaurant phone already exists");
+        }
+
+        // Update fields
+        restaurant.setName(requestDTO.getName());
+        restaurant.setDescription(requestDTO.getDescription());
+        restaurant.setEmail(requestDTO.getEmail());
+        restaurant.setPhone(requestDTO.getPhone());
+        restaurant.setOpeningTime(requestDTO.getOpeningTime());
+        restaurant.setClosingTime(requestDTO.getClosingTime());
+
+        Restaurant updatedRestaurant = restaurantRepository.save(restaurant);
+
+        return mapToResponse(updatedRestaurant);
+    }
+
+    public List<RestaurantResponseDTO> getAllRestaurants() {
+
+        List<Restaurant> restaurants = restaurantRepository.findAll();
+
+        return restaurants.stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    public void deleteRestaurant(Long id) {
+
+        Restaurant restaurant = restaurantRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Restaurant not found with id : " + id));
+
+        restaurant.setIsDeleted(true);
+
+        restaurantRepository.save(restaurant);
     }
     private Restaurant mapToRestaurant(RestaurantRequestDTO restaurantRequestDTO)
     {
