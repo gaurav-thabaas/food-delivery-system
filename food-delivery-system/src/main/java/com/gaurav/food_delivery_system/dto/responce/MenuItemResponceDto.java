@@ -16,5 +16,5 @@ public class MenuItemResponceDto {
     private Double price;
     private Boolean available;
     private  String imageUrl;
-    private Integer Category;
+    private String category;
 }

@@ -16,7 +16,7 @@ public class RestaurantResponseDTO {
     private Long id;
     private String name;
     private String description;
-    private Long phoneNumber;
+    private Long phone;
     private String email;
     private LocalTime openingTime;
     private LocalTime closingTime;

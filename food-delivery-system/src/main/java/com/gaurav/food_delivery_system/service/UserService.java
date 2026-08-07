@@ -8,11 +8,9 @@ import com.gaurav.food_delivery_system.enums.Role;
 import com.gaurav.food_delivery_system.exception.ResourceAlreadyExistsException;
 import com.gaurav.food_delivery_system.exception.ResourceNotFoundException;
 import com.gaurav.food_delivery_system.repository.UserRepository;
-import jakarta.validation.Valid;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +25,7 @@ public class UserService {
         this.userRepository=userRepository;
     }
 
+    @Transactional
     public UserResponceDto createUser(UserRequestDto userRequestDto)
     {
         User user=mapToUser(userRequestDto);
@@ -57,6 +56,7 @@ public class UserService {
 
         return response;
     }
+    @Transactional
     public UserResponceDto updateUser(Long id, UserRequestDto requestDto)
     {
         User user = userRepository.findById(id)
@@ -69,15 +69,15 @@ public class UserService {
             throw new ResourceAlreadyExistsException("Email already exists");
         }
 
-        if(!user.getPhoneNumber().equals(requestDto.getPhoneNumber()) &&
-                userRepository.existsByPhoneNumber(requestDto.getPhoneNumber()))
+        if(!user.getPhone().equals(requestDto.getPhone()) &&
+                userRepository.existsByPhone(requestDto.getPhone()))
         {
             throw new ResourceAlreadyExistsException("Phone number already exists");
         }
 
         user.setName(requestDto.getName());
         user.setEmail(requestDto.getEmail());
-        user.setPhoneNumber(requestDto.getPhoneNumber());
+        user.setPhone(requestDto.getPhone());
 
         // Later
         // user.setPassword(passwordEncoder.encode(requestDto.getPassword()));
@@ -89,6 +89,7 @@ public class UserService {
         return mapToResponce(updatedUser);
     }
 
+    @Transactional
     public void deleteUser(Long id)
     {
         User user = userRepository.findById(id)
@@ -106,7 +107,7 @@ public class UserService {
         user.setName(userRequestDto.getName());
         user.setEmail(userRequestDto.getEmail());
 //        user.setPassword(userRequestDto.getPassword());
-        user.setPhoneNumber(userRequestDto.getPhoneNumber());
+        user.setPhone(userRequestDto.getPhone());
 //        user.setRole(user.getRole());
         return user;
     }
@@ -116,7 +117,7 @@ public class UserService {
         userResponceDto.setId(user.getId());
         userResponceDto.setName(user.getName());
         userResponceDto.setEmail(user.getEmail());
-        userResponceDto.setPhoneNumber(user.getPhoneNumber());
+        userResponceDto.setPhone(user.getPhone());
         userResponceDto.setRole(user.getRole());
         return userResponceDto;
     }

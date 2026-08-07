@@ -13,6 +13,6 @@ public class UserResponceDto {
     private Long id;
     private String name;
     private String email;
-    private Long phoneNumber;
+    private Long phone;
     private Role role;
 }

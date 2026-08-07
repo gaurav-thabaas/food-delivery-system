@@ -34,9 +34,9 @@ public class User extends BaseEntity{
     @Column(nullable = false)
     private String password;
 
-    @NotNull(message = "Phone number is required")
+    @NotNull(message = "Phone is required")
     @Column(unique = true, nullable = false)
-    private Long phoneNumber;
+    private Long phone;
 
 
     @Enumerated(EnumType.STRING)

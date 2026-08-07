@@ -9,6 +9,7 @@ import com.gaurav.food_delivery_system.exception.ResourceAlreadyExistsException;
 import com.gaurav.food_delivery_system.exception.ResourceNotFoundException;
 import com.gaurav.food_delivery_system.repository.RestaurantRepository;
 import com.gaurav.food_delivery_system.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,7 @@ public class RestaurantService {
         this.userRepository=userRepository;
     }
 
+    @Transactional
     public RestaurantResponseDTO createRestaurant(RestaurantRequestDTO restaurantRequestDTO)
     {
         Restaurant restaurant=mapToRestaurant(restaurantRequestDTO);
@@ -46,6 +48,7 @@ public class RestaurantService {
         Restaurant save=restaurantRepository.save(restaurant);
         return mapToResponse(save);
     }
+
     public RestaurantResponseDTO getById(Long id)
     {
         Restaurant restaurant = restaurantRepository.findById(id)
@@ -54,6 +57,7 @@ public class RestaurantService {
 
         return mapToResponse(restaurant);
     }
+    @Transactional
     public RestaurantResponseDTO updateRestaurant(Long id, RestaurantRequestDTO requestDTO)
     {
         Restaurant restaurant = restaurantRepository.findById(id)
@@ -87,6 +91,7 @@ public class RestaurantService {
         return mapToResponse(updatedRestaurant);
     }
 
+
     public List<RestaurantResponseDTO> getAllRestaurants() {
 
         List<Restaurant> restaurants = restaurantRepository.findAll();
@@ -96,6 +101,7 @@ public class RestaurantService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
     public void deleteRestaurant(Long id) {
 
         Restaurant restaurant = restaurantRepository.findById(id)
@@ -107,6 +113,7 @@ public class RestaurantService {
 
         restaurantRepository.save(restaurant);
     }
+
     private Restaurant mapToRestaurant(RestaurantRequestDTO restaurantRequestDTO)
     {
         Restaurant restaurant=new Restaurant();
@@ -129,7 +136,7 @@ public class RestaurantService {
         restaurantResponseDTO.setStatus(restaurant.getStatus());
         restaurantResponseDTO.setClosingTime(restaurant.getClosingTime());
         restaurantResponseDTO.setOpeningTime(restaurant.getOpeningTime());
-        restaurantResponseDTO.setPhoneNumber(restaurant.getPhone());
+        restaurantResponseDTO.setPhone(restaurant.getPhone());
         restaurantResponseDTO.setStatus(restaurant.getStatus());
         restaurantResponseDTO.setRating(restaurant.getRating());
         return restaurantResponseDTO;
