@@ -44,7 +44,8 @@ public class MenuItemService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Restaurant not found with id : " + id));
 
-        List<MenuItem> menuItems=menuItemRepository.findByRestaurantIdAndIsDeletedFalse(id);
+        List<MenuItem> menuItems =
+                menuItemRepository.findByRestaurantIdAndIsDeletedFalse(id);
 
 
         return menuItems.stream()

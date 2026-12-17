@@ -1,5 +1,6 @@
 package com.gaurav.food_delivery_system.dto.responce;
 
+import com.gaurav.food_delivery_system.enums.Role;
 import lombok.*;
 
 @Getter
@@ -9,16 +10,9 @@ import lombok.*;
 @Builder
 public class LoginResponceDto {
 
-
     private String token;
-
     private Long userId;
-
     private String name;
-
     private String email;
-
-    private String role;
-
-    private Long expiresIn;
+    private Role role;
 }

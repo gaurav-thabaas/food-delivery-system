@@ -1,6 +1,6 @@
 package com.gaurav.food_delivery_system.service;
 
-
+import org.springframework.security.crypto.password.PasswordEncoder;
 import com.gaurav.food_delivery_system.dto.request.UserRequestDto;
 import com.gaurav.food_delivery_system.dto.responce.UserResponceDto;
 import com.gaurav.food_delivery_system.entity.User;
@@ -19,19 +19,28 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
-    @Autowired
-    UserService(UserRepository userRepository)
-    {
-        this.userRepository=userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserService(UserRepository userRepository,
+                       PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
+
 
     @Transactional
     public UserResponceDto createUser(UserRequestDto userRequestDto)
     {
-        User user=mapToUser(userRequestDto);
+        User user = mapToUser(userRequestDto);
+
         user.setRole(Role.CUSTOMER);
-        user.setPassword(userRequestDto.getPassword());
-        User saveUser=userRepository.save(user);
+
+        user.setPassword(
+                passwordEncoder.encode(userRequestDto.getPassword())
+        );
+
+        User saveUser = userRepository.save(user);
+
         return mapToResponce(saveUser);
     }
 

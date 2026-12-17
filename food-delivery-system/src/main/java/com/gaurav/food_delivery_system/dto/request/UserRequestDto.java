@@ -23,8 +23,8 @@ public class UserRequestDto {
     @Email
     @NotBlank
     private String email;
-    @NotBlank
-    @Size(min=8,max=20)
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, max = 20)
     private String password;
     @NotNull(message = "Phone  is required")
     @Column(unique = true, nullable = false)

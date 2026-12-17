@@ -44,7 +44,7 @@ public class MenuItemController {
 
         return ResponseEntity.ok(responseList);
     }
-    @PutMapping("/restaurant/{id}/menu-item/{id}")
+    @PutMapping("/restaurant/{restaurant}/menu-item/{id}")
     public ResponseEntity<MenuItemResponceDto> updateMenu(@PathVariable Long restaurantId,
                                                           @PathVariable Long menu_itemId,
                                                           @Valid @RequestBody MenuItemRequestDto menuItemRequestDto)

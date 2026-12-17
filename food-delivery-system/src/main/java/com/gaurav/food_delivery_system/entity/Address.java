@@ -3,6 +3,7 @@ package com.gaurav.food_delivery_system.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ public class Address extends BaseEntity{
     private String state;
     @NotBlank
     private String country;
-    @NotBlank
+    @NotNull
     private Long pincode;
 
     @ManyToOne(fetch = FetchType.LAZY)
